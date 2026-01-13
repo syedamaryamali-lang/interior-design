@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio | Elegant Spaces Interior Design</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles for portfolio page */
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid #F5E9D9;
+            color: #8B7355;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .filter-btn:hover {
+            background: #F5E9D9;
+            transform: translateY(-2px);
+        }
+        
+        .filter-btn.active {
+            background: #8B7355;
+            color: white;
+            border-color: #8B7355;
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.3);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .portfolio-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 115, 85, 0.2);
+        }
+        
+        .portfolio-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-image.modern-loft {
+            background-image: url('https://images.unsplash.com/photo-1615529162924-f8605383016c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-image.tech-office {
+            background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-image.kitchen-remodel {
+            background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-image.penthouse {
+            background-image: url('https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-image.boutique-hotel {
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-image.bathroom-remodel {
+            background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-image.family-home {
+            background-image: url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-image.restaurant {
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+        
+        .portfolio-info {
+            padding: 2rem;
+        }
+        
+        .portfolio-info h3 {
+            color: #8B7355;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .portfolio-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            background: #F5E9D9;
+            color: #8B7355;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, rgba(139, 115, 85, 0.05), rgba(166, 124, 82, 0.05));
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin: 4rem 0;
+        }
+        
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: #F5E9D9;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .testimonial p {
+            color: #555;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .client-info {
+            border-top: 2px solid #F5E9D9;
+            padding-top: 1.5rem;
+        }
+        
+        .client-info h4 {
+            color: #8B7355;
+            margin-bottom: 0.3rem;
+        }
+        
+        .client-info p {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            font-style: normal;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #8B7355;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* View More Button */
+        .view-more {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-filter {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-couch"></i>
+            <span>Elegant Spaces</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
+                <li><a href="services.html"><i class="fas fa-paint-roller"></i> Services</a></li>
+                <li><a href="portfolio.html" class="active"><i class="fas fa-images"></i> Portfolio</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+            <h1>Our Design Portfolio</h1>
+            <p>Explore our completed projects and design transformations</p>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Awards Won</div>
+            </div>
+        </section>
+
+        <!-- FILTER BUTTONS -->
+        <section class="portfolio">
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="residential">Residential</button>
+                <button class="filter-btn" data-filter="commercial">Commercial</button>
+                <button class="filter-btn" data-filter="renovation">Renovation</button>
+                <button class="filter-btn" data-filter="luxury">Luxury</button>
+            </div>
+            
+            <!-- PORTFOLIO GRID -->
+            <div class="portfolio-grid">
+                <!-- Project 1 -->
+                <div class="portfolio-item" data-category="residential luxury">
+                    <div class="portfolio-image modern-loft"></div>
+                    <div class="portfolio-info">
+                        <h3>Modern Downtown Loft</h3>
+                        <p>Contemporary design with industrial elements in a 2,500 sq ft loft space. Open floor plan with custom lighting and smart home integration.</p>
+                        <div class="project-tags">
+                            <span class="tag">Residential</span>
+                            <span class="tag">Modern</span>
+                            <span class="tag">Open Concept</span>
+                            <span class="tag">Smart Home</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="portfolio-item" data-category="commercial">
+                    <div class="portfolio-image tech-office"></div>
+                    <div class="portfolio-info">
+                        <h3>Tech Startup Office</h3>
+                        <p>Collaborative workspace design for a growing technology company. Features include breakout areas, phone booths, and ergonomic workstations.</p>
+                        <div class="project-tags">
+                            <span class="tag">Commercial</span>
+                            <span class="tag">Office</span>
+                            <span class="tag">Collaborative</span>
+                            <span class="tag">Ergonomic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="portfolio-item" data-category="residential renovation">
+                    <div class="portfolio-image kitchen-remodel"></div>
+                    <div class="portfolio-info">
+                        <h3>Kitchen Renovation</h3>
+                        <p>Complete kitchen transformation with custom cabinetry, quartz countertops, and premium appliances. Added a kitchen island with seating for four.</p>
+                        <div class="project-tags">
+                            <span class="tag">Renovation</span>
+                            <span class="tag">Kitchen</span>
+                            <span class="tag">Custom Cabinetry</span>
+                            <span class="tag">Quartz</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="portfolio-item" data-category="luxury residential">
+                    <div class="portfolio-image penthouse"></div>
+                    <div class="portfolio-info">
+                        <h3>Penthouse Suite</h3>
+                        <p>Luxury high-rise apartment with panoramic city views. Features custom millwork, imported marble, and designer furnishings throughout.</p>
+                        <div class="project-tags">
+                            <span class="tag">Luxury</span>
+                            <span class="tag">Residential</span>
+                            <span class="tag">High-End</span>
+                            <span class="tag">Panoramic Views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="portfolio-item" data-category="commercial">
+                    <div class="portfolio-image boutique-hotel"></div>
+                    <div class="portfolio-info">
+                        <h3>Boutique Hotel Lobby</h3>
+                        <p>Hospitality design creating a memorable first impression for guests. Features a curated art collection, bespoke furniture, and ambient lighting.</p>
+                        <div class="project-tags">
+                            <span class="tag">Commercial</span>
+                            <span class="tag">Hospitality</span>
+                            <span class="tag">Lobby</span>
+                            <span class="tag">Bespoke</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="portfolio-item" data-category="residential renovation">
+                    <div class="portfolio-image bathroom-remodel"></div>
+                    <div class="portfolio-info">
+                        <h3>Spa Bathroom Remodel</h3>
+                        <p>Master bathroom transformation into a personal spa retreat. Features a freestanding tub, heated floors, and custom vanity with dual sinks.</p>
+                        <div class="project-tags">
+                            <span class="tag">Renovation</span>
+                            <span class="tag">Bathroom</span>
+                            <span class="tag">Spa-like</span>
+                            <span class="tag">Heated Floors</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 7 -->
+                <div class="portfolio-item" data-category="residential">
+                    <div class="portfolio-image family-home"></div>
+                    <div class="portfolio-info">
+                        <h3>Family Home Makeover</h3>
+                        <p>Whole-house design for a growing family focusing on functionality and comfort. Durable materials, ample storage, and kid-friendly spaces.</p>
+                        <div class="project-tags">
+                            <span class="tag">Residential</span>
+                            <span class="tag">Family</span>
+                            <span class="tag">Functional</span>
+                            <span class="tag">Kid-Friendly</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 8 -->
+                <div class="portfolio-item" data-category="commercial">
+                    <div class="portfolio-image restaurant"></div>
+                    <div class="portfolio-info">
+                        <h3>Fine Dining Restaurant</h3>
+                        <p>Elegant restaurant interior creating an intimate dining experience. Features custom banquettes, mood lighting, and an open kitchen concept.</p>
+                        <div class="project-tags">
+                            <span class="tag">Commercial</span>
+                            <span class="tag">Restaurant</span>
+                            <span class="tag">Fine Dining</span>
+                            <span class="tag">Ambient Lighting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-more">
+                <button class="btn" id="loadMore">
+                    <i class="fas fa-plus"></i> Load More Projects
+                </button>
+            </div>
+        </section>
+        
+        <!-- TESTIMONIALS -->
+        <section class="testimonials">
+            <h2 class="section-title">Client Testimonials</h2>
+            <div class="testimonial-container">
+                <div class="testimonial">
+                    <p>"Elegant Spaces transformed our outdated home into a modern sanctuary. Their attention to detail and creative vision exceeded our expectations! The team was professional, communicative, and delivered on time and on budget."</p>
+                    <div class="client-info">
+                        <h4>Jennifer & Mark Thompson</h4>
+                        <p>Whole-House Renovation Project</p>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"Our new office design has improved employee morale and productivity by 40%. The team understood our brand perfectly and created a space that represents who we are. The collaborative areas have been particularly popular with our team."</p>
+                    <div class="client-info">
+                        <h4>David Chen, CEO</h4>
+                        <p>Tech Solutions Inc. Office Design</p>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"The virtual design service was perfect for our busy schedule. The 3D renderings helped us visualize exactly what we were getting before making any purchases. Sarah's expertise saved us from making costly mistakes and the end result is stunning!"</p>
+                    <div class="client-info">
+                        <h4>Sarah Miller</h4>
+                        <p>Living Room Virtual Design Client</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Elegant Spaces</h3>
+                <p>Creating beautiful interiors that inspire and transform lives.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@elegantspaces.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Elegant Spaces Interior Design. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Portfolio filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const loadMoreBtn = document.getElementById('loadMore');
+            
+            // Filter functionality
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Show/hide items based on filter
+                    portfolioItems.forEach(item => {
+                        const categories = item.getAttribute('data-category');
+                        
+                        if (filterValue === 'all' || categories.includes(filterValue)) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Load More functionality
+            let visibleItems = 4;
+            const allItems = document.querySelectorAll('.portfolio-item');
+            
+            // Initially show only 4 items
+            allItems.forEach((item, index) => {
+                if (index >= visibleItems) {
+                    item.style.display = 'none';
+                }
+            });
+            
+            loadMoreBtn.addEventListener('click', function() {
+                // Show next 4 items
+                const currentItems = document.querySelectorAll('.portfolio-item[style*="display: block"], .portfolio-item:not([style*="display: none"])');
+                
+                // Count actually visible items
+                let nextIndex = currentItems.length;
+                
+                // Show next 4 items
+                for (let i = nextIndex; i < nextIndex + 4 && i < allItems.length; i++) {
+                    allItems[i].style.display = 'block';
+                    setTimeout(() => {
+                        allItems[i].style.opacity = '1';
+                        allItems[i].style.transform = 'scale(1)';
+                    }, 10 * (i - nextIndex));
+                }
+                
+                // Hide button if all items are visible
+                if (nextIndex + 4 >= allItems.length) {
+                    this.style.display = 'none';
+                }
+            });
+            
+            // Hover effect for portfolio items
+            portfolioItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

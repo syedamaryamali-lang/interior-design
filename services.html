@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Elegant Spaces Interior Design</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles for services page */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 115, 85, 0.15);
+            border-color: #F5E9D9;
+        }
+        
+        .service-card.featured {
+            border-color: #A67C52;
+            background: linear-gradient(135deg, #fefefe, #f9f5f0);
+        }
+        
+        .service-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #A67C52;
+            color: white;
+            padding: 5px 35px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            color: #A67C52;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .service-card h3 {
+            color: #8B7355;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            margin: 2rem 0;
+            padding-left: 0;
+        }
+        
+        .service-card ul li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .service-card ul li:before {
+            content: '✓';
+            color: #A67C52;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .service-price {
+            background: linear-gradient(135deg, #8B7355, #A67C52);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.2);
+        }
+        
+        /* Process Steps */
+        .process {
+            background: linear-gradient(135deg, rgba(139, 115, 85, 0.05), rgba(166, 124, 82, 0.05));
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin: 4rem 0;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background: #F5E9D9;
+            z-index: 1;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 4px solid #A67C52;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #8B7355;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 20px rgba(139, 115, 85, 0.15);
+        }
+        
+        .step h3 {
+            color: #8B7355;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        .step p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin: 4rem 0;
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            background: #f9f5f0;
+            color: #8B7355;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #F5E9D9;
+        }
+        
+        .faq-answer {
+            padding: 1.5rem;
+            color: #666;
+            line-height: 1.7;
+            display: none;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+        
+        @media (max-width: 768px) {
+            .services {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .service-card.featured::before {
+                font-size: 0.7rem;
+                right: -35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-couch"></i>
+            <span>Elegant Spaces</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
+                <li><a href="services.html" class="active"><i class="fas fa-paint-roller"></i> Services</a></li>
+                <li><a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+            <h1>Our Design Services</h1>
+            <p>Comprehensive interior design solutions for every space</p>
+        </section>
+
+        <!-- SERVICES GRID -->
+        <section class="services">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Residential Design</h3>
+                <p>Transform your home into a personal sanctuary that reflects your style and meets your lifestyle needs.</p>
+                <ul>
+                    <li>Space planning & layout</li>
+                    <li>Color scheme consultation</li>
+                    <li>Furniture selection & placement</li>
+                    <li>Lighting design</li>
+                    <li>Accessories & styling</li>
+                </ul>
+                <div class="service-price">Starting at $2,500</div>
+            </div>
+            
+            <div class="service-card featured">
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Commercial Design</h3>
+                <p>Create productive and inspiring work environments that reflect your brand and enhance employee wellbeing.</p>
+                <ul>
+                    <li>Office space planning</li>
+                    <li>Brand integration</li>
+                    <li>Ergonomic furniture solutions</li>
+                    <li>Reception & common areas</li>
+                    <li>Wayfinding systems</li>
+                </ul>
+                <div class="service-price">Starting at $5,000</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>Renovation & Remodeling</h3>
+                <p>Complete transformation of existing spaces, from kitchen and bathroom remodels to whole-house renovations.</p>
+                <ul>
+                    <li>Architectural changes</li>
+                    <li>Material selection</li>
+                    <li>Contractor coordination</li>
+                    <li>Project management</li>
+                    <li>Quality assurance</li>
+                </ul>
+                <div class="service-price">Starting at $3,500</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Design Consultation</h3>
+                <p>Expert advice and guidance for your DIY projects or specific design challenges.</p>
+                <ul>
+                    <li>2-hour in-home consultation</li>
+                    <li>Color palette development</li>
+                    <li>Furniture layout advice</li>
+                    <li>Material & finish recommendations</li>
+                    <li>Shopping list with sources</li>
+                </ul>
+                <div class="service-price">$300 flat rate</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-ruler-combined"></i>
+                </div>
+                <h3>Virtual Design</h3>
+                <p>Complete design services delivered remotely with 3D visualizations and shopping lists.</p>
+                <ul>
+                    <li>Virtual consultation</li>
+                    <li>3D room renderings</li>
+                    <li>Digital floor plans</li>
+                    <li>Online shopping cart</li>
+                    <li>Implementation guide</li>
+                </ul>
+                <div class="service-price">Starting at $1,200</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Staging Services</h3>
+                <p>Prepare your home for sale with professional staging that maximizes appeal and value.</p>
+                <ul>
+                    <li>Vacant home staging</li>
+                    <li>Occupied home styling</li>
+                    <li>Rental furniture available</li>
+                    <li>Professional photography</li>
+                    <li>Pre-listing consultation</li>
+                </ul>
+                <div class="service-price">Starting at $1,800</div>
+            </div>
+        </section>
+
+        <!-- DESIGN PROCESS -->
+        <section class="process">
+            <h2 class="section-title">Our Design Process</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>We discuss your vision, needs, budget, and timeline</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Concept Development</h3>
+                    <p>We create mood boards, color palettes, and preliminary layouts</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Design Presentation</h3>
+                    <p>We present the complete design plan for your approval</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Implementation</h3>
+                    <p>We manage procurement, contractors, and installation</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Reveal</h3>
+                    <p>We present your beautifully transformed space</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="faq-section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How long does a typical design project take?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The timeline varies based on project scope. A single room typically takes 4-6 weeks, while whole-house projects can take 3-6 months. We provide a detailed timeline during our initial consultation.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you work with a specific budget range?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We work with budgets of all sizes. Our consultation service starts at $300, while full-service projects typically range from $2,500 to $50,000+ depending on scope and materials.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I purchase furniture and materials directly?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We offer flexible purchasing options. You can purchase directly through our trade accounts (often at discounted rates) or we can provide you with shopping lists to purchase yourself.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you work outside of Creative City?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We serve clients throughout the region. For locations beyond 50 miles from our studio, we offer virtual design services or charge a travel fee for in-person consultations.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA SECTION -->
+        <section style="text-align: center; margin: 4rem 0;">
+            <h2 style="color: #8B7355; font-size: 2rem; margin-bottom: 1.5rem;">Ready to Transform Your Space?</h2>
+            <p style="color: #666; font-size: 1.2rem; max-width: 700px; margin: 0 auto 2.5rem;">
+                Schedule your complimentary 30-minute consultation to discuss your project and how we can help bring your vision to life.
+            </p>
+            <a href="contact.html" class="btn" style="font-size: 1.2rem; padding: 16px 40px;">
+                <i class="fas fa-calendar-check"></i> Book Consultation
+            </a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Elegant Spaces</h3>
+                <p>Creating beautiful interiors that inspire and transform lives.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@elegantspaces.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Elegant Spaces Interior Design. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    // Toggle active class for question
+                    this.classList.toggle('active');
+                    
+                    // Get the answer element
+                    const answer = this.nextElementSibling;
+                    
+                    // Toggle answer visibility
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                    } else {
+                        answer.style.display = 'block';
+                    }
+                    
+                    // Close other answers
+                    faqQuestions.forEach(otherQuestion => {
+                        if (otherQuestion !== this) {
+                            otherQuestion.classList.remove('active');
+                            otherQuestion.nextElementSibling.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Open first FAQ by default
+            if (faqQuestions.length > 0) {
+                faqQuestions[0].classList.add('active');
+                faqQuestions[0].nextElementSibling.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Elegant Spaces Interior Design</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles for contact page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+        
+        .contact-info, .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .contact-info h2, .contact-form h2 {
+            color: #8B7355;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #F5E9D9;
+            padding-bottom: 0.8rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #A67C52;
+            background: #F5E9D9;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-item h3 {
+            color: #8B7355;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .contact-item p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 0.3rem;
+        }
+        
+        /* Contact Form */
+        .contact-form p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #8B7355;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #A67C52;
+            box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Social Links */
+        .contact-social {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #F5E9D9;
+        }
+        
+        .social-icons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: #f9f5f0;
+            border-radius: 8px;
+            color: #8B7355;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .social-icons a:hover {
+            background: #F5E9D9;
+            transform: translateY(-3px);
+            border-color: #A67C52;
+        }
+        
+        .social-icons a i {
+            font-size: 1.3rem;
+        }
+        
+        /* Map Section */
+        .map-section {
+            margin: 4rem 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .map-header {
+            background: linear-gradient(135deg, #8B7355, #A67C52);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .map-header h2 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .map-placeholder {
+            padding: 3rem;
+            text-align: center;
+            background: #f9f5f0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .map-placeholder i {
+            font-size: 5rem;
+            color: #A67C52;
+            margin-bottom: 1.5rem;
+            opacity: 0.7;
+        }
+        
+        .map-placeholder p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Hours Section */
+        .hours-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .hours-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .hours-card h3 {
+            color: #8B7355;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .hours-list {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .hours-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-list .day {
+            font-weight: 500;
+            color: #8B7355;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success-message i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-icons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-info, .contact-form {
+                padding: 1.5rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .contact-item i {
+                margin: 0 auto;
+            }
+            
+            .hours-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-couch"></i>
+            <span>Elegant Spaces</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
+                <li><a href="services.html"><i class="fas fa-paint-roller"></i> Services</a></li>
+                <li><a href="portfolio.html"><i class="fas fa-images"></i> Portfolio</a></li>
+                <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+            <h1>Get In Touch</h1>
+            <p>Let's create something beautiful together</p>
+        </section>
+
+        <!-- CONTACT CONTAINER -->
+        <section class="contact-container">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Our Studio</h3>
+                        <p>123 Design Street</p>
+                        <p>Creative City, CC 10001</p>
+                        <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">
+                            <i class="fas fa-car" style="font-size: 0.9rem;"></i> 
+                            Free parking available
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Phone Number</h3>
+                        <p>(123) 456-7890</p>
+                        <p style="color: #888; font-size: 0.9rem;">Monday - Friday, 9am - 6pm</p>
+                        <p style="color: #888; font-size: 0.9rem;">Saturday, 10am - 4pm</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email Address</h3>
+                        <p>info@elegantspaces.com</p>
+                        <p style="color: #888; font-size: 0.9rem;">For general inquiries</p>
+                        <p style="color: #888; font-size: 0.9rem;">design@elegantspaces.com</p>
+                        <p style="color: #888; font-size: 0.9rem;">For project proposals</p>
+                    </div>
+                </div>
+                
+                <div class="contact-social">
+                    <h3>Follow Our Work</h3>
+                    <p>See daily inspiration and completed projects on social media</p>
+                    <div class="social-icons">
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-pinterest"></i>
+                            <span>Pinterest</span>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2>Start Your Design Journey</h2>
+                <p>Fill out the form below and we'll schedule your complimentary initial consultation within 24 hours.</p>
+                
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="project-type">Project Type *</label>
+                            <select id="project-type" name="project-type" required>
+                                <option value="">Select a project type</option>
+                                <option value="residential">Residential Design</option>
+                                <option value="commercial">Commercial Design</option>
+                                <option value="renovation">Renovation/Remodel</option>
+                                <option value="consultation">Design Consultation</option>
+                                <option value="virtual">Virtual Design</option>
+                                <option value="staging">Home Staging</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget</label>
+                        <select id="budget" name="budget">
+                            <option value="">Select budget range</option>
+                            <option value="under-5k">Under $5,000</option>
+                            <option value="5k-15k">$5,000 - $15,000</option>
+                            <option value="15k-30k">$15,000 - $30,000</option>
+                            <option value="30k-50k">$30,000 - $50,000</option>
+                            <option value="over-50k">Over $50,000</option>
+                            <option value="not-sure">Not sure yet</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeline">Project Timeline</label>
+                        <select id="timeline" name="timeline">
+                            <option value="">Select timeline</option>
+                            <option value="asap">ASAP</option>
+                            <option value="1-3months">1-3 months</option>
+                            <option value="3-6months">3-6 months</option>
+                            <option value="6months-plus">6+ months</option>
+                            <option value="just-looking">Just looking for ideas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Project Details *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your project, including room sizes, your style preferences, and any specific requirements..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem; padding: 16px;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+                
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Thank You!</h3>
+                    <p>Your message has been sent successfully. We'll get back to you within 24 hours.</p>
+                    <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 1rem;">
+                        In the meantime, check out our <a href="portfolio.html" style="color: white; text-decoration: underline;">portfolio</a> for inspiration!
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- BUSINESS HOURS -->
+        <section class="hours-section">
+            <div class="hours-card">
+                <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                <ul class="hours-list">
+                    <li>
+                        <span class="day">Monday - Friday</span>
+                        <span>9:00 AM - 6:00 PM</span>
+                    </li>
+                    <li>
+                        <span class="day">Saturday</span>
+                        <span>10:00 AM - 4:00 PM</span>
+                    </li>
+                    <li>
+                        <span class="day">Sunday</span>
+                        <span>Closed</span>
+                    </li>
+                    <li>
+                        <span class="day">Holidays</span>
+                        <span>By appointment only</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="hours-card">
+                <h3><i class="fas fa-calendar-check"></i> Consultation Hours</h3>
+                <ul class="hours-list">
+                    <li>
+                        <span class="day">Initial Consultations</span>
+                        <span>Mon-Fri, 10am-4pm</span>
+                    </li>
+                    <li>
+                        <span class="day">Virtual Consultations</span>
+                        <span>Flexible hours</span>
+                    </li>
+                    <li>
+                        <span class="day">Site Visits</span>
+                        <span>By appointment</span>
+                    </li>
+                    <li>
+                        <span class="day">Emergency Contact</span>
+                        <span>(123) 456-7891</span>
+                    </li>
+                </ul>
+                <p style="color: #666; font-size: 0.9rem; margin-top: 1.5rem; text-align: center;">
+                    <i class="fas fa-info-circle"></i> 
+                    Evening and weekend appointments available upon request
+                </p>
+            </div>
+        </section>
+        
+        <!-- MAP SECTION -->
+        <section class="map-section">
+            <div class="map-header">
+                <h2>Visit Our Studio</h2>
+                <p>We're located in the heart of Creative City's design district</p>
+            </div>
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3 style="color: #8B7355; margin-bottom: 1rem;">Our Location</h3>
+                <p>Interactive map would be integrated here showing our studio location, nearby landmarks, and parking information.</p>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.9rem;">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.9rem;">
+                        <i class="fas fa-car"></i> Parking Info
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA SECTION -->
+        <section style="text-align: center; margin: 4rem 0;">
+            <h2 style="color: #8B7355; font-size: 2rem; margin-bottom: 1.5rem;">Prefer to Talk?</h2>
+            <p style="color: #666; font-size: 1.2rem; max-width: 700px; margin: 0 auto 2.5rem;">
+                Give us a call directly for immediate assistance or to schedule an in-person studio tour.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <a href="tel:1234567890" class="btn" style="font-size: 1.1rem;">
+                    <i class="fas fa-phone"></i> Call Now: (123) 456-7890
+                </a>
+                <a href="https://calendly.com" target="_blank" class="btn btn-secondary" style="font-size: 1.1rem;">
+                    <i class="fas fa-calendar-alt"></i> Schedule Online
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Elegant Spaces</h3>
+                <p>Creating beautiful interiors that inspire and transform lives.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@elegantspaces.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Elegant Spaces Interior Design. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple form validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if (!name || !email || !message) {
+                    alert('Please fill in all required fields (marked with *)');
+                    return;
+                }
+                
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+                
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    contactForm.reset();
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                }, 3000);
+                
+                // In a real website, you would send the form data to a server here
+                // Example: using fetch() to send to a backend
+                /*
+                fetch('/submit-form', {
+                    method: 'POST',
+                    body: new FormData(contactForm)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Success:', data);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+                */
+            });
+            
+            // Add input validation feedback
+            const inputs = contactForm.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.hasAttribute('required') && !this.value) {
+                        this.style.borderColor = '#e74c3c';
+                    } else {
+                        this.style.borderColor = this.value ? '#2ecc71' : '#eee';
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    this.style.borderColor = '#A67C52';
+                });
+            });
+            
+            // Phone number formatting
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', function(e) {
+                let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+                e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+            });
+        });
+    </script>
+</body>
+</html>
